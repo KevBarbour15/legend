@@ -189,7 +189,7 @@ export default function Home() {
             </h2>
             <div className="about-section mb-3 flex flex-row justify-between opacity-0 md:mb-6">
               <p>Monday - Tuesday:</p>
-              <p>Closed</p>
+              <p>5pm - 10pm</p>
             </div>
             <div className="about-section mb-3 flex flex-row justify-between opacity-0 md:mb-6">
               <p>Wednesday - Thursday:</p>
@@ -201,7 +201,7 @@ export default function Home() {
             </div>
             <div className="about-section mb-3 flex flex-row justify-between opacity-0 md:mb-6">
               <p>Sunday:</p>
-              <p>3pm - 8pm</p>
+              <p>3pm - 10pm</p>
             </div>
             <p className="about-section mb-3 text-pretty font-hypatia text-base italic text-customNavy opacity-0">
               * We occasionally open outside of these hours for game days and
