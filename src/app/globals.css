@@ -442,6 +442,15 @@ body {
   filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.28));
 }
 
+/* Temporary test color for side menu text, including mobile. */
+.side-menu-link,
+.side-menu-link a,
+#mobile-menu,
+#mobile-menu a,
+.menu-link-item-holder a {
+  color: #ef4444 !important;
+}
+
 .home-logo-shadow {
   filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.32));
 }

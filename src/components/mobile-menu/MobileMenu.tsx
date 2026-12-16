@@ -60,7 +60,7 @@ const MobileMenu: React.FC = () => {
   return (
     <div
       ref={menuRef}
-      className="fixed inset-0 flex h-svh flex-col justify-between text-customCream md:hidden"
+      className="fixed inset-0 flex h-svh flex-col justify-between text-red-500 md:hidden"
       id="mobile-menu"
     >
       <div className="absolute flex flex-grow flex-col justify-start pl-3 pt-3">
