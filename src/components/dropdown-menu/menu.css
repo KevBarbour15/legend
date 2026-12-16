@@ -88,7 +88,7 @@
 }
 
 .menu-link-item-holder a {
-  color: #ef4444;
+  color: var(--custom-cream);
   font-size: 72px;
   font-family: "Bigola Display";
   text-decoration: none;

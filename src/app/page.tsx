@@ -60,14 +60,14 @@ export default function Home() {
       .to(
         ".menu-link",
         {
-          color: "#ef4444",
+          color: "#244154",
         },
         0,
       )
       .to(
         ".about-link",
         {
-          color: "#ef4444",
+          color: "#bc9952",
         },
         0,
       )
@@ -81,7 +81,7 @@ export default function Home() {
       .to(
         "#menu-text",
         {
-          color: "#ef4444",
+          color: "#244154",
         },
         0,
       )

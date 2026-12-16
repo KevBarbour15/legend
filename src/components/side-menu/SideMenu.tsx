@@ -26,7 +26,7 @@ interface SideMenuProps {
 const menuLinkClass = (visible: boolean) =>
   visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-[10%]";
 
-const SideMenu: React.FC<SideMenuProps> = ({ homeShadow = false }) => {
+const SideMenu: React.FC<SideMenuProps> = ({ color, homeShadow = false }) => {
   const [isMounted, setIsMounted] = useState<boolean>(false);
   const [menuVisible, setMenuVisible] = useState<boolean>(false);
   const hasAnimatedRef = useRef<boolean>(false);
@@ -133,7 +133,11 @@ const SideMenu: React.FC<SideMenuProps> = ({ homeShadow = false }) => {
           {links.map((link, idx) => (
             <li
               key={idx}
-              className={`side-menu-link ${menuLinkClass(menuVisible)} ${homeShadow ? "home-menu-link-shadow" : ""} ${link.path === "/" ? "about-link" : "menu-link"} leading-[.85] text-shadow-custom text-red-500`}
+              className={`side-menu-link ${menuLinkClass(menuVisible)} ${homeShadow ? "home-menu-link-shadow" : ""} ${link.path === "/" ? "about-link" : "menu-link"} leading-[.85] text-shadow-custom ${
+                pathname === link.path && pathname !== "/"
+                  ? "text-customGold"
+                  : color
+              }`}
             >
               {link.path === "/" ? (
                 <a
@@ -168,7 +172,7 @@ const SideMenu: React.FC<SideMenuProps> = ({ homeShadow = false }) => {
             priority={true}
           />
           <a
-            className="cursor-pointer text-red-500"
+            className={`cursor-pointer ${color}`}
             target="_blank"
             rel="noopener noreferrer"
             href="https://www.google.com/maps/dir//410+L+St,+Sacramento,+CA+95814/@38.5798987,-121.5844553,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x809ad12b9928b091:0x8fd24ebe337fbfe7!2m2!1d-121.5020543!2d38.5799276?entry=ttu&g_ep=EgoyMDI0MDkwNC4wIKXMDSoASAFQAw%3D%3D"
