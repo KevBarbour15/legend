@@ -11,6 +11,7 @@ const BAR_INVENTORY_LOCATION_ID = process.env
   .BAR_INVENTORY_LOCATION_ID as string;
 
 import { getItemBrand, getItemName } from "@/utils/getItemInfo";
+import { getWineVariations } from "@/utils/getWineVariations";
 import { compareCategories } from "@/utils/compareCategories";
 import { connectToMongoDB } from "@/lib/db";
 
@@ -77,7 +78,12 @@ export async function GET() {
       (obj): obj is CatalogObject => obj.type === "ITEM",
     );
     const inventoryMap = await fetchInventory(client, items);
-    const processedItems = processItems(items, inventoryMap);
+    const wineCategoryIds = new Set(
+      categories
+        .filter((category) => category.categoryData?.name === "Wine")
+        .map((category) => category.id),
+    );
+    const processedItems = processItems(items, inventoryMap, wineCategoryIds);
 
     assignItemsToCategories(processedItems, categoryMap, childCategoryMap);
     const menuStructure = createMenuStructure(categoryMap, childCategoryMap);
@@ -218,22 +224,26 @@ async function fetchInventory(
 function processItems(
   items: CatalogObject[],
   inventoryMap: Map<string, number>,
+  wineCategoryIds: ReadonlySet<string>,
 ): ProcessedItem[] {
   return items.map((item): ProcessedItem => {
-    const variation = item.itemData?.variations?.[0];
-
-    let bottleVariation = null;
-    let bottleIsSellable = null;
-    if (
-      item.itemData?.variations?.[1] &&
-      item.itemData?.variations?.[1].itemVariationData?.name === "Bottle"
-    ) {
-      bottleVariation = item.itemData?.variations?.[1];
-      bottleIsSellable = bottleVariation?.itemVariationData?.sellable ?? false;
-    }
+    const categoryIds =
+      item.itemData?.categories?.map((cat) => cat.id ?? "") ?? [];
+    const isWine = categoryIds.some((id) => wineCategoryIds.has(id));
+    const variations = item.itemData?.variations ?? [];
+    const { primary: variation, bottle: bottleVariation } = isWine
+      ? getWineVariations(variations)
+      : {
+          primary: variations.at(0),
+          bottle:
+            variations[1]?.itemVariationData?.name === "Bottle"
+              ? variations[1]
+              : undefined,
+        };
 
     const customAttributes = {
       ...item.customAttributeValues,
+      ...(isWine ? bottleVariation?.customAttributeValues : undefined),
       ...variation?.customAttributeValues,
     };
 
@@ -253,9 +263,13 @@ function processItems(
       });
     }
 
-    const inventoryCount = variation?.id
-      ? inventoryMap.get(variation.id)
-      : undefined;
+    // A glass variation can draw from inventory tracked on the bottle.
+    const inventoryVariations = isWine
+      ? [variation, bottleVariation]
+      : [variation];
+    const inStock = inventoryVariations.some(
+      (option) => option && (inventoryMap.get(option.id) ?? 0) > 0,
+    );
 
     return {
       id: item.id!,
@@ -268,13 +282,15 @@ function processItems(
       bottlePrice: bottleVariation?.itemVariationData?.priceMoney?.amount
         ? `$${(Number(bottleVariation.itemVariationData.priceMoney.amount) / 100).toFixed(2)}`
         : undefined,
-      bottleIsSellable: bottleIsSellable,
+      bottleIsSellable: bottleVariation
+        ? (bottleVariation.itemVariationData?.sellable ?? false)
+        : null,
       city,
       abv,
       varieties,
-      categoryIds: item.itemData?.categories?.map((cat) => cat.id ?? "") || [],
+      categoryIds,
       locationIds: item.presentAtLocationIds || [],
-      inStock: inventoryCount !== undefined ? inventoryCount > 0 : false,
+      inStock,
     };
   });
 }
