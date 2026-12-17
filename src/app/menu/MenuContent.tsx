@@ -164,25 +164,11 @@ const MenuContent: React.FC<MenuContentProps> = ({ menu }) => {
         <p className="whitespace-nowrap text-left leading-none text-shadow-custom">
           {item.name}
         </p>
-        {item.bottlePrice ? (
-          <div className="flex first-letter:items-end">
-            <p className="flex gap-1 text-right leading-none text-shadow-custom">
-              {item.price}{" "}
-              <span>
-                {item.bottleIsSellable && (
-                  <>
-                    <span>/</span>
-                    {item.bottlePrice}
-                  </>
-                )}
-              </span>
-            </p>
-          </div>
-        ) : (
-          <p className="text-right leading-none text-shadow-custom">
-            {item.price}
-          </p>
-        )}
+        <p className="text-right leading-none text-shadow-custom">
+          {[item.price, item.bottleIsSellable ? item.bottlePrice : null]
+            .filter(Boolean)
+            .join(" / ")}
+        </p>
       </div>
 
       <div className="mt-1 flex w-full items-center justify-between font-hypatiaSemibold leading-tight text-customNavy">
