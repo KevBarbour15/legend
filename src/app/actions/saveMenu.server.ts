@@ -34,12 +34,13 @@ export async function saveMenu(menu: MenuStructure): Promise<SaveMenuResponse> {
       if (oldMenu) {
         await oldMenu.deleteOne({ session });
       }
-
-      await Menu.findOneAndUpdate(
-        { isLatest: true },
-        { isLatest: false },
-      ).session(session);
     }
+
+    await Menu.updateMany(
+      { isLatest: true },
+      { $set: { isLatest: false } },
+      { session },
+    );
 
     const newMenu = new Menu({
       menu,

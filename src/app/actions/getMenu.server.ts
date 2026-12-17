@@ -12,10 +12,14 @@ export async function getMenu(): Promise<MenuStructure | null> {
     session.startTransaction();
 
     try {
-      let latestMenu = await Menu.findOne({ isLatest: true }).session(session);
+      let latestMenu = await Menu.findOne({ isLatest: true })
+        .sort({ createdAt: -1, _id: -1 })
+        .session(session);
 
       if (!latestMenu) {
-        latestMenu = await Menu.findOne().session(session);
+        latestMenu = await Menu.findOne()
+          .sort({ createdAt: -1, _id: -1 })
+          .session(session);
 
         if (latestMenu) {
           latestMenu.isLatest = true;

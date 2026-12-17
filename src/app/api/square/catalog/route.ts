@@ -89,7 +89,13 @@ export async function GET() {
     const menuStructure = createMenuStructure(categoryMap, childCategoryMap);
     const orderedMenuStructure = orderMenuStructure(menuStructure);
 
-    await saveMenu(orderedMenuStructure);
+    const saved = await saveMenu(orderedMenuStructure);
+    if (!saved.success) {
+      return NextResponse.json(
+        { success: false, error: "Failed to save menu" },
+        { status: 500 },
+      );
+    }
 
     return NextResponse.json({
       success: true,
