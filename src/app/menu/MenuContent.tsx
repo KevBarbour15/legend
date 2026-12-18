@@ -323,7 +323,7 @@ const MenuContent: React.FC<MenuContentProps> = ({ menu }) => {
                             )}
 
                             {categoryName === "Draft" && (
-                              <div className="py-3 text-center text-customNavy text-shadow-custom">
+                              <div className="hidden py-3 text-center text-customNavy text-shadow-custom">
                                 <p className="font-bigola text-xl text-customNavy md:text-3xl">
                                   Happy Hour
                                 </p>
